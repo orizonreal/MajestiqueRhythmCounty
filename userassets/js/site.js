@@ -531,7 +531,7 @@
     lightboxReturn?.focus();
   };
   const openLightbox = (src, alt, caption, trigger) => {
-    if (!lightbox || !lightboxFigure) return;
+    if (!src || !lightbox || !lightboxFigure) return;
     lightboxFigure.querySelector('img')?.remove();
     const lightboxImage = document.createElement('img');
     lightboxImage.decoding = 'async';
@@ -551,7 +551,7 @@
       ? full
       : image?.currentSrc || image?.src || full;
   };
-  document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+  document.querySelectorAll('[data-lightbox-src], [data-slot-data-lightbox-src]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const image = trigger.querySelector('img');
       openLightbox(lightboxSource(trigger, 'data-lightbox-src', image), image?.alt, trigger.dataset.lightboxCaption, trigger);

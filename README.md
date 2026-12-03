@@ -40,7 +40,23 @@ Place supplied media at these paths and run `node tools/generate-seo.js` again. 
 | Location map image | `assets/optimized/rhythm-county-location-map-900.webp` |
 | Sample-flat living room | `assets/optimized/living-room-hires-final-900.webp` |
 | Sample-flat video and poster | `assets/video/reel.mp4` or `assets/video/reel.webm`, and `assets/video/poster.webp` |
-| Site progress gallery photo | `assets/gallery/party-lawn-area-twilight-hires-600.webp` |
-| Dishan Web Wings credit logo | `assets/brand/dishan-web-wings-logo-96.webp` and optional `assets/brand/dishan-web-wings-logo-192.webp` |
+
+The floor-plan, map, and sample-flat photo slots show enquiry cards until their images are supplied. The gallery displays real photos and architectural renders. To add a site-progress photo later, add a gallery tile with a verified photo and caption. The footer credit is text.
+
+## Remaining placeholder assets
+
+All filenames below are in `assets/placeholders/`. The current public page shows none of these graphics. The video poster is configured in a hidden section while the video is missing.
+
+| Purpose | SVG files | Current use |
+| --- | --- | --- |
+| Amenities | `amenity-1.svg`, `amenity-2.svg`, `amenity-3.svg`, `amenity-4.svg`, `amenity-5.svg`, `amenity-6.svg`, `amenity-7.svg`, `amenity-8.svg` | Fallbacks for amenity photos |
+| Existing gallery views | `gallery-1.svg`, `gallery-2.svg`, `gallery-3.svg`, `gallery-4.svg`, `gallery-5.svg`, `gallery-6.svg`, `gallery-7.svg`, `gallery-8.svg`, `gallery-9.svg` | Dormant after gallery photos were verified |
+| Site progress | `gallery-10.svg` | Dormant after the placeholder tile was removed |
+| Hero | `hero-1.svg`, `hero-1-portrait.svg`, `hero-2.svg`, `hero-2-portrait.svg`, `hero-3.svg`, `hero-3-portrait.svg` | Fallback files and unused portrait variants |
+| Branding | `logo-project.svg`, `logo-project-404.svg`, `logo-developer.svg`, `logo-credit.svg` | Logo fallbacks and dormant credit graphic |
+| Overview and feature | `overview.svg`, `feature.svg` | Fallbacks for supplied photos |
+| Floor plans | `plan-1.svg`, `plan-2.svg`, `plan-3.svg` | Dormant while the enquiry cards are shown |
+| Map and site visit | `map.svg`, `visit.svg` | Dormant while the enquiry cards are shown |
+| Video | `video.svg` | Poster fallback in the hidden video section |
 
 The previous site is backed up locally in `_old-version/`.

@@ -50,6 +50,13 @@ function resolveMedia(page) {
     return tag;
   });
 }
+function toggleRequestedMedia(page) {
+  return page.replace(/<!--request-media:start-->[\s\S]*?<!--request-media:end-->/g, (block) => {
+    const hasImage = /<img\b[^>]*\ssrc="[^"]+"/i.test(block);
+    return block.replace(/<div\b[^>]*\bdata-media-(image|fallback)=""[^>]*>/gi, (tag, variant) =>
+      set(tag, 'hidden', (variant === 'image') === hasImage ? '' : 'hidden'));
+  });
+}
 function withGtm(page) {
   page = page.replace(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/, '<!-- tracking-head:start --><!-- tracking-head:end -->');
   page = page.replace(/<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->/, '<!-- tracking-body:start --><!-- tracking-body:end -->');
@@ -83,7 +90,7 @@ function updateMeta(page, selector, selectorValue, attr, value) {
     get(tag, selector) === selectorValue ? set(tag, attr, value) : tag);
 }
 
-let page = bindContact(toggleVideo(withGtm(resolveMedia(read('index.html')))));
+let page = bindContact(toggleVideo(withGtm(toggleRequestedMedia(resolveMedia(read('index.html'))))));
 page = updateMeta(page, 'rel', 'canonical', 'href', absolute('/'));
 page = updateMeta(page, 'property', 'og:url', 'content', absolute('/'));
 const socialPath = '/' + config.socialImage.replace(/^\//, '');
