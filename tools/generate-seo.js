@@ -64,8 +64,20 @@ function updateMeta(page, selector, selectorValue, attr, value) {
 let page = withGtm(resolveMedia(read('index.html')));
 page = updateMeta(page, 'rel', 'canonical', 'href', absolute('/'));
 page = updateMeta(page, 'property', 'og:url', 'content', absolute('/'));
-page = updateMeta(page, 'property', 'og:image', 'content', absolute(config.socialImage));
-page = updateMeta(page, 'name', 'twitter:image', 'content', absolute(config.socialImage));
+const socialPath = '/' + config.socialImage.replace(/^\//, '');
+const hasSocialImage = fileExists(socialPath);
+const socialImageTags = hasSocialImage ? [
+  '<meta property="og:image" content="' + escape(absolute(socialPath)) + '">',
+  '<meta property="og:image:width" content="1200">',
+  '<meta property="og:image:height" content="630">',
+  '<meta property="og:image:alt" content="Majestique Rhythm County township view">',
+  '<meta name="twitter:image" content="' + escape(absolute(socialPath)) + '">',
+  '<meta name="twitter:image:alt" content="Majestique Rhythm County township view">'
+] : [];
+page = updateMeta(page, 'name', 'twitter:card', 'content', hasSocialImage ? 'summary_large_image' : 'summary');
+page = page.replace(/<!-- social-image:start -->[\s\S]*?<!-- social-image:end -->/, [
+  '<!-- social-image:start -->', ...socialImageTags, '<!-- social-image:end -->'
+].join('\n'));
 
 const faqSection = page.match(/<section\b[^>]*id="rhythm-faq"[\s\S]*?<\/section>/i)?.[0] || '';
 const questions = [...faqSection.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>\s*<p\b[^>]*>([\s\S]*?)<\/p>\s*<\/details>/gi)]
