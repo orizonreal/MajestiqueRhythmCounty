@@ -12,7 +12,8 @@
     META_PIXEL_ID: '',
     GEO: Object.freeze({ latitude: 18.4632548, longitude: 73.9345682 }),
     LAST_UPDATED: '2026-12-04',
-    socialImage: 'assets/images/rhythm-county-social-1200x630.jpg',
+    socialImage: 'assets/images/rhythm-county-social-1200x630.webp',
+    socialImageAlt: 'Majestique Landmarks campaign artwork',
     social: Object.freeze({ facebook: '', instagram: '', youtube: '', linkedin: '' }),
     startingConfiguration: '2 BHK – 669 sq ft',
     prices: Object.freeze({

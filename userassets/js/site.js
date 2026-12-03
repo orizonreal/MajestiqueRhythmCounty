@@ -463,8 +463,8 @@
         source.media = '(max-width: 767px)';
         source.srcset = d.imgMobileSrcset;
         source.sizes = '100vw';
-        source.width = 750; // portrait crops are 750x1200 / 1080x1700
-        source.height = 1200;
+        source.width = Number(d.imgMobileWidth) || 750;
+        source.height = Number(d.imgMobileHeight) || 1200;
         picture.appendChild(source);
       }
       const img = document.createElement('img');

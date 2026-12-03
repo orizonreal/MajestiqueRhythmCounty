@@ -70,9 +70,9 @@ const socialImageTags = hasSocialImage ? [
   '<meta property="og:image" content="' + escape(absolute(socialPath)) + '">',
   '<meta property="og:image:width" content="1200">',
   '<meta property="og:image:height" content="630">',
-  '<meta property="og:image:alt" content="Majestique Rhythm County township view">',
+  '<meta property="og:image:alt" content="' + escape(config.socialImageAlt || config.projectName) + '">',
   '<meta name="twitter:image" content="' + escape(absolute(socialPath)) + '">',
-  '<meta name="twitter:image:alt" content="Majestique Rhythm County township view">'
+  '<meta name="twitter:image:alt" content="' + escape(config.socialImageAlt || config.projectName) + '">'
 ] : [];
 page = updateMeta(page, 'name', 'twitter:card', 'content', hasSocialImage ? 'summary_large_image' : 'summary');
 page = page.replace(/<!-- social-image:start -->[\s\S]*?<!-- social-image:end -->/, [
