@@ -1,0 +1,8 @@
+/_old-version/
+node_modules/
+.env
+.env.*
+.DS_Store
+.vercel/
+dist/
+*.log
