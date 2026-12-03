@@ -1,11 +1,27 @@
 {
   "name": "Majestique Rhythm County",
   "short_name": "Rhythm County",
-  "description": "Explore 2 & 3 BHK flats at Majestique Rhythm County, Handewadi Road, Hadapsar, Pune. A 21-acre township with 40+ amenities. 2 BHK from ₹62.08 Lacs.",
+  "description": "2 & 3 BHK flats on Handewadi Road, Hadapsar, Pune · 21-acre township · 30+ amenities · from ₹62.08 Lacs* · MahaRERA registered · book a site visit.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
   "background_color": "#ffffff",
   "theme_color": "#870123",
-  "icons": []
+  "icons": [
+    {
+      "src": "/assets/brand/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

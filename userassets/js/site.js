@@ -117,16 +117,17 @@
   window.addEventListener('resize', () => { if (window.innerWidth >= 1200) setMenu(false); }, { passive: true });
 
   /* ---------- WhatsApp + call links ---------- */
-  const phone = (config.PHONE || '').replace(/\D/g, '');
+  const phone = /^\+91[6-9]\d{9}$/.test(config.PHONE_TEL) ? config.PHONE_TEL : '';
   document.querySelectorAll('[data-phone-display]').forEach((node) => {
-    if (config.PHONE) node.textContent = config.PHONE;
+    if (config.PHONE_DISPLAY) node.textContent = config.PHONE_DISPLAY;
   });
   document.querySelectorAll('[data-agent-rera]').forEach((node) => {
-    if (config.AGENT_RERA) node.textContent = config.AGENT_RERA;
+    node.textContent = config.AGENT_RERA || '';
+    node.closest('[data-agent-rera-line]')?.toggleAttribute('hidden', !config.AGENT_RERA);
   });
   document.querySelectorAll('[data-phone-link]').forEach((link) => {
-    if (!/^(?:91)?[6-9]\d{9}$/.test(phone)) return;
-    link.href = 'tel:+91' + phone.slice(-10);
+    if (!phone) return;
+    link.href = 'tel:' + phone;
     link.removeAttribute('aria-disabled');
   });
   document.querySelectorAll('[data-social]').forEach((link) => {
@@ -162,7 +163,7 @@
   const buildWhatsappMessage = (lead) => {
     const lines = [
       `Hi, I'm interested in ${PROJECT}, Hadapsar.`,
-      `Request: ${lead.requested_item}`,
+      `Requested: ${lead.requested_item}`,
       `Name: ${lead.name}`,
       `Mobile: +91 ${lead.phone}`
     ];
@@ -323,9 +324,13 @@
   const focusableSel = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   let openModal = null;
   let backdrop = null;
-  const showModal = (el) => {
+  const modalCloseTimers = new WeakMap();
+  const modalTriggers = new WeakMap();
+  const showModal = (el, trigger = document.activeElement) => {
     if (!el) return;
+    window.clearTimeout(modalCloseTimers.get(el));
     if (openModal && openModal !== el) hideModal(openModal, true);
+    modalTriggers.set(el, trigger);
     openModal = el;
     const scrollbar = window.innerWidth - document.documentElement.clientWidth;
     document.body.classList.add('modal-open');
@@ -365,21 +370,23 @@
         document.body.style.paddingRight = '';
       }
       el.dispatchEvent(new Event('hidden.bs.modal'));
+      const trigger = modalTriggers.get(el);
+      if (!openModal && trigger?.isConnected) trigger.focus({ preventScroll: true });
     };
     if (!keepBackdrop) backdrop?.classList.remove('show');
-    if (keepBackdrop || !FADE_MS) finish(); else window.setTimeout(finish, FADE_MS);
+    if (keepBackdrop || !FADE_MS) finish(); else modalCloseTimers.set(el, window.setTimeout(finish, FADE_MS));
   };
   window.RHYTHM_MODAL = { show: showModal, hide: hideModal };
   document.addEventListener('click', (event) => {
     const opener = event.target.closest('[data-bs-toggle="modal"]');
     if (opener) {
       event.preventDefault();
-      showModal(document.querySelector(opener.getAttribute('data-bs-target') || opener.getAttribute('href')));
+      showModal(document.querySelector(opener.getAttribute('data-bs-target') || opener.getAttribute('href')), opener);
       return;
     }
     const closer = event.target.closest('[data-bs-dismiss="modal"]');
     if (closer) { hideModal(closer.closest('.modal')); return; }
-    if (openModal && event.target === openModal) hideModal(openModal); // click on the backdrop area
+    if (openModal && (event.target === openModal || event.target === backdrop)) hideModal(openModal);
   });
   document.addEventListener('keydown', (event) => {
     if (!openModal) return;
@@ -395,11 +402,8 @@
   /* ---------- Reusable enquiry modal ---------- */
   const modalEl = document.getElementById('enquiryModal');
   const modalForm = modalEl?.querySelector('form');
-  let lastTrigger = null;
-  const modalApi = modalEl ? { show: () => showModal(modalEl), hide: () => hideModal(modalEl) } : null;
-
   const openEnquiry = (trigger) => {
-    if (!modalEl || !modalForm || !modalApi) return;
+    if (!modalEl || !modalForm) return;
     resetForm(modalForm);
     const item = trigger.dataset.enquire || 'Project details';
     const title = trigger.dataset.enquireTitle || (item === 'Project details' ? 'Enquire Now' : `Get the ${item}`);
@@ -417,8 +421,7 @@
       submit.textContent = trigger.dataset.enquireCta || (item === 'Site Visit' ? 'Book a Site Visit' : item === 'Project details' ? 'Submit Enquiry' : `Get the ${item}`);
       submit.dataset.label = submit.textContent;
     }
-    lastTrigger = trigger;
-    modalApi.show();
+    showModal(modalEl, trigger);
     track('open_enquiry_modal', { request_item: item });
   };
   document.addEventListener('click', (event) => {
@@ -428,7 +431,6 @@
     openEnquiry(trigger);
   });
   modalEl?.addEventListener('shown.bs.modal', () => modalForm?.elements.namedItem('name')?.focus());
-  modalEl?.addEventListener('hidden.bs.modal', () => { if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus(); });
 
   /* ---------- Tighter lazy loading for below-the-fold grids ----------
    * Native loading="lazy" fetches anything within ~1250px of the viewport, which pulled the whole

@@ -1,7 +1,46 @@
 # Majestique Rhythm County
 
-Explore 2 & 3 BHK flats at Majestique Rhythm County, Handewadi Road, Hadapsar, Pune. A 21-acre township with 40+ amenities. 2 BHK from ₹62.08 Lacs.
+> Majestique Rhythm County by Majestique Landmarks is a 21-acre township on Handewadi Road, Hadapsar, Pune. It offers 2 and 3 BHK flats and lists 30+ amenities. The project is under construction.
 
-- Developer: Majestique Landmarks
-- Address: Handewadi Road, Survey No. 10/11 (Part), Hadapsar, Pune 412308
-- MahaRERA: P52100032600, P52100054338, PR1260002501002
+## Project facts
+
+| Item | Details |
+| --- | --- |
+| Developer | Majestique Landmarks |
+| Location | Handewadi Road, Survey No. 10/11 (Part), Hadapsar, Pune 412308, Maharashtra, India |
+| Land area | 21 acres |
+| Apartments | 1,400+ |
+| 2 BHK carpet areas | 669 and 721 sq ft |
+| 3 BHK carpet area | 892 sq ft |
+| Status | Under construction |
+
+## Prices
+
+| Configuration | Agreement value | Agreement value plus government charges |
+| --- | --- | --- |
+| 2 BHK · 669 sq ft | ₹62,07,500 (₹62.08 Lacs*) | ₹69,82,400 |
+| 2 BHK · 721 sq ft | ₹66,94,665 | ₹75,28,025 |
+| 3 BHK · 892 sq ft | Available on request from the sales team | Available on request from the sales team |
+
+Parking and maintenance are extra. Prices are subject to change and terms apply.
+
+## MahaRERA
+
+- [Phase I/III P52100032600](https://maharera.maharashtra.gov.in)
+- [Phase IV P52100054338](https://maharera.maharashtra.gov.in)
+- [Phase V PR1260002501002](https://maharera.maharashtra.gov.in)
+
+## Amenities
+
+Gymnasium, Yoga Deck, Yoga & Aerobics Studio, Meditation Zone, Steam Room, Jacuzzi, Jogging Track, Zumba Room, Swimming Pool, Kids’ Pool, Tennis Court, Basketball Court, Cricket Pitch, Skating Rink, Carrom Room, Card Room, Amphitheatre, Multipurpose Hall, Community Hall, Theatre, Party Lawn, Pavilion Seating, Gazebo, Senior Citizen Plaza, Ganpati Temple, Children’s Play Area, Toddlers’ Zone, Open-Air Activity Zone, Landscaped Gardens, Herbal Plantation, Water Features, Deck Plaza, Pergola Seating, Entrance Plaza.
+
+## Location and contact
+
+The township is on Handewadi Road and has access to Hadapsar, Magarpatta and NIBM Road. Amanora Mall is listed at approximately 24 minutes.
+
+- [Project page](https://majestiquerhythmcounty.vercel.app/)
+- [Call +91 84449 11007](tel:+918444911007)
+- [WhatsApp +91 84449 11007](https://wa.me/918444911007)
+- Last updated: 2026-12-04
+
+This website is managed by an authorised channel partner and is not the official website of the developer.

@@ -6,7 +6,7 @@ Run `node tools/generate-seo.js` to refresh the static files, then run `python -
 
 ## Contact and domain
 
-Set `SITE_URL`, `PHONE`, `WHATSAPP`, `AGENT_RERA` and `GTM_ID` in `userassets/js/site-config.js`. Use the Indian WhatsApp number with the country code and no punctuation. Add developer social links if supplied. The forms open WhatsApp with the message ready to send after validation. The SEO command updates the canonical URL and sitemap when a domain is set.
+Set `SITE_URL`, `PHONE_DISPLAY`, `PHONE_TEL`, `WHATSAPP`, `AGENT_RERA` and `GTM_ID` in `userassets/js/site-config.js`. Use the Indian WhatsApp number with the country code and no punctuation. Add developer social links if supplied. The forms open WhatsApp with the message ready to send after validation. The SEO command updates the canonical URL and sitemap when a domain is set.
 
 ## Official media
 
@@ -42,6 +42,5 @@ Place supplied media at these paths and run `node tools/generate-seo.js` again. 
 | Sample-flat video and poster | `assets/video/reel.mp4` or `assets/video/reel.webm`, and `assets/video/poster.webp` |
 | Site progress gallery photo | `assets/gallery/party-lawn-area-twilight-hires-600.webp` |
 | Dishan Web Wings credit logo | `assets/brand/dishan-web-wings-logo-96.webp` and optional `assets/brand/dishan-web-wings-logo-192.webp` |
-| Optional favicons | `favicon.ico`, `apple-touch-icon.png`, `assets/brand/favicon-32.png`, `assets/brand/icon-192.png`, `assets/brand/icon-512.png` |
 
 The previous site is backed up locally in `_old-version/`.

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+Sitemap: https://majestiquerhythmcounty.vercel.app/sitemap.xml
+# Project summary: https://majestiquerhythmcounty.vercel.app/llms.txt
