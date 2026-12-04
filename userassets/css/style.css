@@ -7464,3 +7464,86 @@ a, button, summary, label, select, input[type="checkbox"], input[type="radio"], 
 .sp-media-on-request h3 { margin:0; color:var(--sp-maroon); }
 .sp-media-on-request p { margin:0; color:var(--sp-text); }
 .sp-visit__media .sp-media-on-request { height:100%; border:0; border-radius:0; }
+
+/* Building floor plan cards and original-size viewer. */
+#floor-plan .rhythm-floor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2.5vw, 28px);
+}
+#floor-plan .rhythm-floor-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--sp-line);
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+}
+#floor-plan .rhythm-floor-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: zoom-in;
+}
+#floor-plan .rhythm-floor-open:focus-visible { outline: 2px solid var(--sp-maroon); outline-offset: -3px; }
+#floor-plan .rhythm-floor-card img { display: block; width: 100%; height: auto; }
+#floor-plan .rhythm-floor-card figcaption {
+  padding: 14px;
+  border-top: 1px solid var(--sp-line);
+  color: var(--sp-maroon);
+  font: 700 1rem/1.4 var(--sp-font-head);
+}
+#floor-plan .rhythm-floor-viewer {
+  width: min(900px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--sp-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--sp-text);
+}
+#floor-plan .rhythm-floor-viewer[open] { display: flex; flex-direction: column; overflow: hidden; }
+#floor-plan .rhythm-floor-viewer::backdrop { background: rgba(0, 0, 0, .76); }
+#floor-plan .rhythm-floor-viewer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--sp-line);
+}
+#floor-plan .rhythm-floor-viewer__bar h3 { margin: 0; color: var(--sp-maroon); font-size: 1rem; }
+#floor-plan .rhythm-floor-viewer__controls { display: flex; gap: 8px; }
+#floor-plan .rhythm-floor-viewer__controls .sp-btn {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--sp-maroon);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sp-maroon);
+}
+#floor-plan .rhythm-floor-viewer__image {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+#floor-plan .rhythm-floor-viewer__image img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 75dvh;
+  margin: 0 auto;
+}
+#floor-plan .rhythm-floor-viewer__image.is-zoomed img {
+  max-width: none;
+  max-height: none;
+}
+@media (max-width: 767.98px) {
+  #floor-plan .rhythm-floor-grid { grid-template-columns: 1fr; }
+}

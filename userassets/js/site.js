@@ -588,27 +588,37 @@
     });
   }
 
-  /* ---------- Floor plan tabs ---------- */
-  document.querySelectorAll('[data-floor-tab]').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const group = tab.closest('[role="tablist"]');
-      const panelId = tab.dataset.floorTab;
-      if (!group || !panelId) return;
-      group.querySelectorAll('[data-floor-tab]').forEach((sibling) => {
-        sibling.classList.toggle('is-active', sibling === tab);
-        sibling.setAttribute('aria-selected', String(sibling === tab));
-        sibling.tabIndex = sibling === tab ? 0 : -1;
+  /* ---------- Floor plan drawing viewer ---------- */
+  const planViewer = document.getElementById('floor-plan-viewer');
+  if (planViewer) {
+    const planTitle = planViewer.querySelector('h3');
+    const planViewport = planViewer.querySelector('.rhythm-floor-viewer__image');
+    const planZoom = planViewer.querySelector('.rhythm-floor-zoom');
+    const setPlanZoom = (zoomed) => {
+      planViewport.classList.toggle('is-zoomed', zoomed);
+      planZoom.setAttribute('aria-pressed', String(zoomed));
+      planViewport.scrollTo(0, 0);
+    };
+    document.querySelectorAll('#floor-plan .rhythm-floor-open').forEach((opener) => {
+      opener.addEventListener('click', () => {
+        const preview = opener.querySelector('img');
+        const drawing = new Image();
+        drawing.alt = preview.alt;
+        drawing.src = preview.src;
+        planViewport.replaceChildren(drawing);
+        planTitle.textContent = opener.nextElementSibling.textContent;
+        planViewer.showModal();
+        setPlanZoom(false);
       });
-      group.parentElement.querySelectorAll('[role="tabpanel"]').forEach((panel) => { panel.hidden = panel.id !== panelId; });
     });
-    tab.addEventListener('keydown', (event) => {
-      if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
-      const tabs = [...tab.closest('[role="tablist"]').querySelectorAll('[data-floor-tab]')];
-      const nextTab = tabs[(tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      nextTab.focus();
-      nextTab.click();
+    planZoom.addEventListener('click', () => setPlanZoom(!planViewport.classList.contains('is-zoomed')));
+    planViewer.addEventListener('click', (event) => {
+      if (event.target === planViewer) planViewer.close();
     });
-  });
+    planViewer.addEventListener('close', () => {
+      if (!planViewer.open) planViewport.replaceChildren();
+    });
+  }
 
   /* ---------- Project reel ---------- */
   const frame = document.querySelector('.reel-frame');
